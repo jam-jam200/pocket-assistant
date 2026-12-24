@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Pocket assistant</title>
+<meta name="theme-color" content="#ff8a70" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#6d2532" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/style.css"></head><body>
+<div id="app">
+<section id="login" hidden><h1>Pocket assistant</h1><form id="signin"><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button class="pill go">Sign in</button><p class="err" id="lerr" role="alert"></p></form></section>
+<header><div class="top"><h1 id="title">Today</h1><button data-a="tab" data-k="settings">Settings</button></div><p id="sub"></p><svg id="arc" viewBox="0 0 360 118" role="img" aria-label="Your day from 6am to 10pm, with the sun at the current time"></svg></header>
+<main id="main"></main>
+<form id="compose"><input id="say" autocomplete="off" enterkeyhint="send" aria-label="Message your assistant" placeholder="Take note: fix the kitchen tap"><button class="pill go">Send</button></form>
+<nav id="nav"></nav>
+<div id="toast" role="status" hidden></div>
+</div>
+<dialog id="dlg"><form id="edit"><h2 id="eTitle">Edit</h2>
+<label>What<input id="eT" required maxlength="300"></label>
+<div class="two"><label><span id="eDl">Date (optional)</span><input id="eD" type="date"></label><label>Time<input id="eH" type="time"></label></div>
+<label id="eLw">Link (optional)<input id="eL" type="url" placeholder="https://"></label>
+<label id="eKw">Type<select id="eK"><option value="task">Task or note</option><option value="gym">Workout</option><option value="course">Course</option><option value="event" id="eKe">Google Calendar event</option></select></label>
+<p class="err" id="eErr" role="alert" hidden></p>
+<div class="acts"><button class="pill go">Save</button><button class="pill" type="button" id="eX">Cancel</button><button class="pill" type="button" id="eDel">Delete</button></div>
+</form></dialog>
+<script type="module" src="/app.js"></script>
+</body></html>
